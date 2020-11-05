@@ -1,5 +1,3 @@
-# Control Channel Protocol
-
 The Control Channel consists of a persistent TCP (TLS) Connection. On it Messages are exchanged between Server and Clients.
 
 These Messages follow the following simple Structure
