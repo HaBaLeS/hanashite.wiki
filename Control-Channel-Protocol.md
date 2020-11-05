@@ -6,7 +6,7 @@ These Messages follow the following simple Structure
 
 Numbers always follow the BigEndian
 ## Message Structure
-* Byte 0-1 : 0x8A 0x71 ([see](https://www.compart.com/en/unicode/U+8A71))
+* Byte 0-1 : Magic bytes 0x8A 0x71 ([see](https://www.compart.com/en/unicode/U+8A71))
 * Byte 2-5 : 32 bit Unsigned Integer of the message size, starting from Byte 0 (meaning it includes the magic number and the size itself)
 * Byte 6-7 : Message type, it is a 16 bit unsigned integer that denotes the type of the message
 * Byte 8-?? : The Payload of the message. The structure differs for each Message type.
