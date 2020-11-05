@@ -21,4 +21,5 @@ The Payload can contain the following Elements:
 
 
 ## Question
-- Encoding for String/Blob could use the UTF-8 style number encoding (see [here](https://en.wikipedia.org/wiki/UTF-8#Encoding)) for the length of the data. This would make it more flexible and future proof. but is it really necessary ?
+* Encoding for String/Blob could use the UTF-8 style number encoding (see [here](https://en.wikipedia.org/wiki/UTF-8#Encoding)) for the length of the data. This would make it more flexible and future proof. but is it really necessary ?
+* Same Encoding could be used for message size
