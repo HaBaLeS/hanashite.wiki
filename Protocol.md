@@ -1,3 +1,4 @@
+# TCP Connection
 The Control Channel consists of a persistent TCP (TLS) Connection.
 
 It uses Protobuf 3
@@ -20,4 +21,17 @@ Logs in to the server. The `AuthResult` tells you if it worked and gets you the 
 
 ### ChannelJoin
 Joins a Channel. the `ChannelJoinResult` gives you the UUID of the channel and the success. The result is not really used ATM.
+
+# UDP Connection
+
+On UDP one datagram is always a complete message.
+It also has a `StreamHeader` with the magic and length of the following Message. 
+The Second Part of the Message is a `HanUdpMessage` This contains the UUID of the connection (you get it during AUTH), and then the specific Message
+
+## Message Types
+### PingPacket
+An Empty message. It is used to keep the UDP forwarding alive and the Server uses the IP/Port from it to know where to send the packets. A client does not get any UPD packages before he sent at least one Ping to the server
+
+### AudioPacket
+Audio Data. This packet is forwarded to all users in the channel where a valid IP/Port endpoint was registered with a PingPacket
 
