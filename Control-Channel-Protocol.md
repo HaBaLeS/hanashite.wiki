@@ -1,23 +1,23 @@
-The Control Channel consists of a persistent TCP (TLS) Connection. On it Messages are exchanged between Server and Clients.
+The Control Channel consists of a persistent TCP (TLS) Connection.
 
-These Messages follow the following simple Structure
+It uses Protobuf 3
 
-Numbers always follow the BigEndian
-## Message Structure
-* Byte 0-1 : Magic bytes `0x8A 0x71` (see [here](https://codepoints.net/U+8A71))
-* Byte 2-5 : 32 bit Unsigned Integer of the message size, starting from Byte 0 (meaning it includes the magic number and the size itself)
-* Byte 6-7 : Message type, it is a 16 bit unsigned integer that denotes the type of the message
-* Byte 8-?? : The Payload of the message. The structure differs for each Message type.
+One Message consists of 2 Protobuf Messages.
 
-## Payload Structure
-The Payload can contain the following Elements:
-* signed/unsigned 8 bit number
-* signed/unsigned 16 bit number
-* signed/unsigned 32 bit number
-* utf8 String. unsigned 16 bit number containing the length of the string and then the utf8 encoded string (no terminating 0)
-* blob. unsigned 16 bit number containing the length of the blob data, and then the data.
+The First Message is a `StreamHeader` object. It has a fixed size of 10 byte. It contains the length of the following `HanMessage` and some magic bytes
+```
+StreamHeader {
+  magic: 0x0008a71
+  length: uint32
+}
+```
+A `HanMessage` is a Wrapper for an actual message it only contains a message UUID and the actual Message. When ever there is a direct reply to a message the response message *must* send back the same UUID as the request had.
 
 
-## Question
-* Encoding for String/Blob could use the UTF-8 style number encoding (see [here](https://en.wikipedia.org/wiki/UTF-8#Encoding)) for the length of the data. This would make it more flexible and future proof. but is it really necessary ?
-* Same Encoding could be used for message size
+## Message Types
+### Auth
+Logs in to the server. The `AuthResult` tells you if it worked and gets you the connection UUID you need for the UDP Channel
+
+### ChannelJoin
+Joins a Channel. the `ChannelJoinResult` gives you the UUID of the channel and the success. The result is not really used ATM.
+
